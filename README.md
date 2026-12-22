@@ -35,7 +35,9 @@ The project focuses on full-stack development, database management, secure authe
 ## Application Screenshots
 
 <!-- Keep your existing GitHub screenshot Markdown here. -->
-<img width="1452" height="777" alt="Screenshot 2026-12-22 at 9 03 02 AM" src="https://github.com/user-attachments/assets/512daffe-479b-48b6-b7eb-b261f12fd1e7" />
+<img width="1467" height="796" alt="Screenshot 2026-12-22 at 9 23 16 AM" src="https://github.com/user-attachments/assets/3f5a149e-5561-440c-80f2-0dfe45ab3c91" />
+<img width="1457" height="795" alt="Screenshot 2026-12-22 at 9 22 46 AM" src="https://github.com/user-attachments/assets/f407e411-23c3-4268-9de5-c9dbae9a0c71" />
+
 
 
 ## Dashboard and Analytics
