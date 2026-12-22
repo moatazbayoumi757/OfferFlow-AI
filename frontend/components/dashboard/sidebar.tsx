@@ -45,8 +45,7 @@ export function Sidebar() {
   return (
     <aside className="hidden w-64 shrink-0 border-r border-line bg-white p-5 lg:block">
       <div className="mb-8">
-        <p className="text-sm font-medium text-slate-500">OfferFlow</p>
-        <h1 className="text-xl font-semibold">AI</h1>
+        <h1 className="text-xl font-semibold">OfferFlow AI</h1>
       </div>
       <nav className="space-y-2">
         {navItems.map(({ label, icon: Icon }, index) => (
