@@ -1,212 +1,298 @@
+
 # OfferFlow AI
 
-A full-stack internship application management platform built with React, TypeScript, PostgreSQL, and Supabase.
+A full-stack internship application management platform built with React, TypeScript, PostgreSQL, and Supabase, featuring secure authentication, application tracking, dynamic analytics, and resume assistance tools.
 
 ## Overview
 
-I built OfferFlow AI to make the internship application process easier to manage. Instead of tracking applications, resumes, and opportunities across different tools, the platform brings everything together in one dashboard.
+I built OfferFlow AI to make the internship application process easier to manage. Instead of tracking applications, resumes, and opportunities across multiple tools, the platform brings everything together in one dashboard.
 
-The project focuses on full-stack development, database management, secure authentication, and building a useful application for students navigating internship applications.
+The project combines full-stack development, relational database design, secure authentication, data visualization, and cloud deployment to create a practical application for students navigating internship recruiting.
 
 ## Tech Stack
 
-- **Frontend:** React, TypeScript, Vite, CSS
-- **Backend Services:** Supabase
-- **Database:** PostgreSQL
-- **Authentication:** Supabase Auth
-- **Security:** Row Level Security (RLS)
-- **Deployment:** Vercel
-- **Version Control:** Git, GitHub
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend Services | Supabase |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| Security | PostgreSQL Row Level Security (RLS) |
+| Data Visualization | React, TypeScript, CSS |
+| Cloud Deployment | Vercel |
+| Version Control | Git, GitHub |
 
 ## Key Features
 
-- **Application Tracking:** Create, edit, delete, and organize internship applications.
-- **Secure Authentication:** User registration, login, and logout through Supabase Auth.
-- **Personalized Dashboard:** Each user has their own protected application workspace.
-- **Dynamic Application Progress:** Interactive dashboard visualization showing application counts across different recruitment stages.
-- **Application Analytics:** Automatically calculated application totals, response rates, interviews, and offers.
-- **Real-Time Updates:** Dashboard statistics and progress bars update when application records change.
-- **Database Management:** Store internship applications and resume metadata using PostgreSQL.
-- **Row Level Security:** Supabase RLS policies restrict users to accessing their own records.
-- **Resume Assistance:** Frontend-based tools for resume feedback and critique.
-- **Outreach Drafting:** Tools to help prepare professional outreach messages.
-- **Responsive Interface:** Dark mode and layouts that adapt to different screen sizes.
+### Application Management
+
+- Create, edit, delete, and organize internship applications.
+- Track opportunities across Applied, Online Assessment, Interview, Rejected, and Offer stages.
+- View company names, positions, application dates, locations, and recruitment statuses.
+- Maintain individual application records in PostgreSQL.
+
+### Dynamic Dashboard and Analytics
+
+- Display application totals, response-stage percentages, interviews, and offers.
+- Visualize application counts using dynamically scaled bar charts.
+- Automatically recalculate dashboard statistics when application records change.
+- Retrieve user-specific application data from Supabase rather than using hardcoded dashboard values.
+
+### Authentication and Data Security
+
+- Support email/password registration, login, and logout through Supabase Auth.
+- Restrict application records to their authenticated owners using PostgreSQL Row Level Security.
+- Associate each application and resume record with a unique `user_id`.
+- Provide separate dashboards and application records for different accounts.
+
+### Resume and Outreach Assistance
+
+- Provide frontend-based resume feedback and critique tools.
+- Offer resume and job-description matching assistance.
+- Support drafting professional recruiter outreach messages.
+- Organize these utilities within the application's AI Tools section.
+
+These assistance features are separate from the authentication and database infrastructure. The project does not claim externally hosted LLM integration or model-training functionality.
+
+### User Interface
+
+- Responsive dashboard layout.
+- Dark and light display modes.
+- Application status indicators and interactive controls.
+- Empty-state views for newly registered users.
 
 ## Application Screenshots
+<img width="1467" height="796" alt="Screenshot 2026-12-22 at 9 23 16 AM" src="https://github.com/user-attachments/assets/9895a1a4-506d-4cda-92dc-16169e363b23" />
+<img width="1457" height="795" alt="Screenshot 2026-12-22 at 9 22 46 AM" src="https://github.com/user-attachments/assets/b29dc9a4-2f2c-41f2-98e6-e0947b7cc753" />
 
-<!-- Keep your existing GitHub screenshot Markdown here. -->
-<img width="1467" height="796" alt="Screenshot 2026-12-22 at 9 23 16 AM" src="https://github.com/user-attachments/assets/b0293efa-7d1d-4cea-8688-9c8f05e6e4c2" />
-<img width="1457" height="795" alt="Screenshot 2026-12-22 at 9 22 46 AM" src="https://github.com/user-attachments/assets/336a0f97-cfcb-43ab-b3d9-4bb7dc12eba2" />
+### Internship Application Dashboard
 
+The dashboard displays application totals, recruitment-stage statistics, a proportional status bar chart, and individual application records.
 
+<!-- Paste your existing dashboard screenshot Markdown here. -->
 
+### Resume and Outreach Tools
+
+The assistance interface provides resume critique, job-description matching, and outreach drafting utilities.
+
+<!-- Paste your existing AI Tools screenshot Markdown here. -->
 
 ## Dashboard and Analytics
 
-OfferFlow AI provides a dashboard that summarizes internship application activity using actual records stored in Supabase.
+OfferFlow AI calculates dashboard metrics using the authenticated user's current application records stored in Supabase.
 
 ### Application Progress
 
-The Application Progress chart dynamically displays application counts across five statuses:
+The Application Progress visualization groups applications into five recruitment stages:
 
-- Applied
-- Online Assessment (OA)
-- Interview
-- Rejected
-- Offer
+1. Applied
+2. Online Assessment (OA)
+3. Interview
+4. Rejected
+5. Offer
 
-Each bar's height is proportional to the number of applications in that status. Counts and visualizations automatically update when applications are added, edited, or deleted.
+Each bar represents the number of applications currently assigned to that stage. Bar heights scale proportionally, allowing users to compare recruitment outcomes.
+
+Counts and visualizations recalculate after applications are created, edited, or deleted.
 
 ### Recruitment Metrics
 
-The dashboard also calculates and displays:
+| Metric | Description |
+|---|---|
+| Total Applications | Total number of tracked application records |
+| Response Rate | Percentage currently in OA, Interview, or Offer |
+| Interviews | Number of applications currently in Interview status |
+| Offers | Number of applications currently in Offer status |
 
-- **Total Applications:** Number of tracked internship applications.
-- **Response Rate:** Percentage of applications currently in OA, Interview, or Offer status.
-- **Interviews:** Number of applications currently in the Interview stage.
-- **Offers:** Number of applications currently marked as Offer.
+The displayed Response Rate is calculated as:
 
-All metrics use the user's current application records rather than hardcoded values.
+`(OA + Interview + Offer) / Total Applications × 100`
 
-Historical response-rate trends are not displayed because the database does not currently track individual response-event dates.
+This is a current-stage response proxy, not a historical recruiter response rate. Applications that previously received responses but are now marked Rejected are not counted in this calculation.
+
+Historical response-rate trends are not currently displayed because the database does not separately record response-event dates or recruitment-stage history.
 
 ## Architecture and Security
 
-OfferFlow AI uses React and TypeScript for the frontend, with Supabase providing authentication and PostgreSQL database services.
+OfferFlow AI uses a React and TypeScript frontend connected to Supabase for authentication and PostgreSQL database operations.
 
-Each authenticated user has their own application data, identified through a unique `user_id`.
+### Application Architecture
 
-Supabase Row Level Security (RLS) policies restrict database access so users can only read, create, update, or delete their own records.
+```text
+React + TypeScript Frontend
+          |
+          v
+   Supabase Client
+          |
+     +----+----+
+     |         |
+     v         v
+ Supabase   PostgreSQL
+   Auth      Database
+                |
+                v
+        Row Level Security
+                |
+                v
+        User-Owned Records
+```
 
-New users start with an empty dashboard, keeping their application information separate from other accounts.
+### Database Design
 
-The application also includes frontend-local tools for resume assistance and outreach drafting. These features are separate from the authentication and database infrastructure.
+The PostgreSQL database includes two primary tables:
 
-## Database Structure
+- `applications`: Stores internship application records.
+- `resumes`: Stores resume-related metadata.
 
-The PostgreSQL database contains two primary tables:
+Both tables use:
 
-- `applications` — Stores internship application information.
-- `resumes` — Stores resume-related metadata.
+- `user_id` to associate records with authenticated users.
+- Timestamps for record management.
+- Row Level Security policies to restrict access based on record ownership.
 
-Both tables include:
+### Data Access
 
-- `user_id` for user ownership
-- Timestamps for record management
-- Row Level Security policies for protected access
+Supabase Auth identifies the authenticated user, while PostgreSQL RLS policies enforce user-specific data access.
 
-## Supabase Setup
+The application is designed so that users can manage only their own application and resume records.
 
-1. Create a new Supabase project.
+New accounts begin with an empty dashboard instead of displaying another user's data.
 
-2. In the Supabase SQL editor, run [`supabase/schema.sql`](./supabase/schema.sql).
+## Local Setup
 
-   If the tables already exist, also run the access grants from the bottom of the file:
+### Prerequisites
 
-   ```sql
-   grant usage on schema public to anon, authenticated;
-   grant select, insert, update, delete on table public.applications to authenticated;
-   grant select, insert, update, delete on table public.resumes to authenticated;
-   ```
+- Node.js and npm
+- Git
+- A Supabase account and project
 
-3. In Supabase Auth settings, enable email/password registration and login.
+### 1. Clone the Repository
 
-4. Copy the frontend environment example:
+```bash
+git clone https://github.com/moatazbayoumi757/OfferFlow-AI.git
+cd OfferFlow-AI
+```
 
-   ```bash
-   cp frontend/.env.example frontend/.env
-   ```
+### 2. Configure Supabase
 
-5. Add your Supabase project credentials to `frontend/.env`:
+Create a Supabase project.
 
-   ```bash
-   VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-   ```
+In the Supabase SQL Editor, run:
 
-## Run Locally
+[`supabase/schema.sql`](./supabase/schema.sql)
 
-1. Clone the repository:
+For an existing database, confirm the required table privileges and Row Level Security policies are configured.
 
-   ```bash
-   git clone https://github.com/moatazbayoumi757/OfferFlow-AI.git
-   cd OfferFlow-AI
-   ```
+Enable email/password authentication in the Supabase Authentication settings.
 
-2. Navigate to the frontend directory:
+### 3. Configure Environment Variables
 
-   ```bash
-   cd frontend
-   ```
+Copy the frontend environment example:
 
-3. Install dependencies:
+```bash
+cp frontend/.env.example frontend/.env
+```
 
-   ```bash
-   npm install
-   ```
+Update `frontend/.env` with your Supabase project credentials:
 
-4. Start the development server:
+```env
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
 
-   ```bash
-   npm run dev
-   ```
+Use the Supabase publishable/anon key for the frontend. Never expose a service-role or other secret key in client-side code.
 
-5. Open the local Vite URL displayed in the terminal.
+### 4. Install Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 5. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local Vite URL displayed in your terminal.
 
 ## Vercel Deployment
 
-1. Push the repository to GitHub.
-2. Import the repository into Vercel.
-3. Set the project root directory to `frontend`.
-4. Configure the following environment variables:
+OfferFlow AI is deployed using Vercel and connected to its GitHub repository.
 
+### Deployment Configuration
+
+1. Import the GitHub repository into Vercel.
+2. Set the project's root directory to `frontend`.
+3. Configure these environment variables:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
+4. Configure the included `vercel.json` for single-page application routing.
+5. Deploy the application using the `main` branch.
 
-5. Keep the included [`vercel.json`](./vercel.json) configuration so `/auth` and `/app` routes resolve correctly when refreshing the page.
+The routing configuration allows application routes such as `/auth` and `/app` to resolve correctly when refreshed.
 
-The application uses GitHub-connected deployment, allowing updates pushed to the production branch to trigger new Vercel deployments.
+### Continuous Deployment
+
+The Vercel project is connected to GitHub, allowing changes pushed to the production branch to trigger new deployments.
+
+Application builds can be verified locally with:
+
+```bash
+npm run build
+```
+
+### Authentication URL Configuration
+
+In Supabase Authentication settings, configure the deployed website URL and any required allowed redirect URLs.
+
+For the current deployment, the production address is:
+
+`https://offerflow-ai-jobs.vercel.app`
 
 ## Technical Highlights
 
 ### Full-Stack Development
 
-Developed an internship management application using React, TypeScript, Supabase, and PostgreSQL, integrating frontend functionality with database services.
+Developed an internship management application using React, TypeScript, Supabase, and PostgreSQL, integrating frontend components with authenticated database operations.
 
-### Authentication and Data Security
+### Database Design and Security
 
-Implemented Supabase authentication and PostgreSQL Row Level Security policies to protect user-specific application and resume records.
+Structured relational tables for internship applications and resume metadata, using Supabase Auth and PostgreSQL Row Level Security to support individual data ownership.
 
 ### Dynamic Dashboard Analytics
 
-Built a data-driven dashboard that calculates application statistics and visualizes recruitment progress using dynamically updated status counts.
+Implemented data-driven dashboard metrics and proportional bar charts that update from current application records rather than hardcoded values.
 
 ### Cloud Deployment
 
-Deployed the application using Vercel, managing environment variables and application routing for a production environment.
+Deployed the application through Vercel with GitHub-connected deployments, environment variable configuration, and client-side application routing.
 
-### Database Design
+### User Experience
 
-Structured PostgreSQL tables for internship applications and resume metadata, supporting authenticated users and individual data ownership.
+Designed a responsive interface with dark and light modes, application management controls, recruitment-stage indicators, and integrated assistance tools.
 
 ## Project Motivation
 
-As a student applying to internships, I wanted a better way to keep track of applications and manage everything in one place.
+As a student applying to internships, I wanted a better way to track opportunities and organize the application process.
 
-Building OfferFlow AI allowed me to solve a problem I personally experienced while strengthening my skills in frontend development, databases, authentication, and cloud deployment.
+Building OfferFlow AI allowed me to solve a problem I personally experienced while strengthening my skills in frontend development, database management, authentication, security, and cloud deployment.
 
 ## Future Improvements
 
 - Expand application analytics and reporting.
+- Track recruitment-stage transitions and response-event dates for accurate historical metrics.
 - Improve resume feedback and outreach assistance features.
-- Add additional application organization and filtering options.
-- Introduce historical response tracking for more detailed recruitment analytics.
-- Continue improving the dashboard and overall user experience.
+- Add advanced application filtering and organization.
+- Continue improving accessibility and the overall user experience.
+- Add automated tests for application workflows and user-specific database access.
 
 ## Author
 
 **Moataz Bayoumi**
 
-Data Science and Applied Mathematics — University of California, Berkeley
+Data Science and Applied Mathematics  
+University of California, Berkeley
 
-[LinkedIn](https://www.linkedin.com/in/moatazbayoumi)
+[LinkedIn](https://www.linkedin.com/in/moatazbayoumi/)
