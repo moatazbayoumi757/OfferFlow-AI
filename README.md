@@ -32,6 +32,7 @@ The project focuses on full-stack development, database management, secure authe
 ## Application Screenshots
 
 <!-- Add screenshots of your application dashboard and features here. -->
+<img width="1469" height="779" alt="Screenshot 2026-12-21 at 8 14 12 PM" src="https://github.com/user-attachments/assets/6f02cea5-0d11-4d1c-9ec3-7383c04c5883" />
 
 ## Architecture and Security
 
