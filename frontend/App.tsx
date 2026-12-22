@@ -401,8 +401,8 @@ function AuthScreen({ onAuthenticate }: { onAuthenticate: (mode: AuthMode, email
     <main className="auth-shell">
       <section className="auth-panel panel">
         <div>
-          <p className="eyebrow">AI Internship</p>
-          <h1>Copilot</h1>
+          <p className="eyebrow">OfferFlow</p>
+          <h1>AI</h1>
           <p className="muted">
             Private internship tracker with Supabase auth and per-user data sync.
           </p>
@@ -649,9 +649,9 @@ function Workspace({
   return (
     <main className="dashboard">
       <aside className="sidebar">
-        <div className="brand-mark">AI</div>
-        <p className="eyebrow">AI Internship</p>
-        <h1>Copilot</h1>
+        <div className="brand-mark">OF</div>
+        <p className="eyebrow">OfferFlow</p>
+        <h1>AI</h1>
         <nav>
           {navItems.map((item) => (
             <button className={item === view ? "active" : ""} key={item} onClick={() => setView(item)}>
