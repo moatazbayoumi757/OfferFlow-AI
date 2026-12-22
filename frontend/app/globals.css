@@ -323,9 +323,20 @@ button:active {
 }
 
 .bar {
+  position: relative;
   min-height: 0.5rem;
   border-radius: 6px 6px 0 0;
   background: linear-gradient(180deg, #60a5fa, var(--blue));
+}
+
+.bar-count {
+  position: absolute;
+  top: -1.25rem;
+  left: 50%;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transform: translateX(-50%);
 }
 
 .bar-label,
@@ -338,6 +349,14 @@ button:active {
   width: 100%;
   height: 16rem;
   margin-top: 1.25rem;
+}
+
+.chart-empty {
+  display: grid;
+  min-height: 16rem;
+  margin: 1.25rem 0 0;
+  place-items: center;
+  text-align: center;
 }
 
 .legend {
