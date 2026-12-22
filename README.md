@@ -6,7 +6,7 @@ A full-stack internship application management platform built with React, TypeSc
 
 I built OfferFlow AI to make the internship application process easier to manage. Instead of tracking applications, resumes, and opportunities across different tools, the platform brings everything together in one dashboard.
 
-The project focuses on full-stack development, database management, secure authentication, and creating a simple, useful experience for students navigating internship applications.
+The project focuses on full-stack development, database management, secure authentication, and building a useful application for students navigating internship applications.
 
 ## Tech Stack
 
@@ -20,19 +20,52 @@ The project focuses on full-stack development, database management, secure authe
 
 ## Key Features
 
-- **Application Tracking:** Create, edit, delete, and manage internship applications.
+- **Application Tracking:** Create, edit, delete, and organize internship applications.
 - **Secure Authentication:** User registration, login, and logout through Supabase Auth.
-- **Personalized Dashboard:** Each user has a protected workspace for managing applications.
+- **Personalized Dashboard:** Each user has their own protected application workspace.
+- **Dynamic Application Progress:** Interactive dashboard visualization showing application counts across different recruitment stages.
+- **Application Analytics:** Automatically calculated application totals, response rates, interviews, and offers.
+- **Real-Time Updates:** Dashboard statistics and progress bars update when application records change.
 - **Database Management:** Store internship applications and resume metadata using PostgreSQL.
-- **Row Level Security:** Supabase RLS policies ensure users can access only their own records.
+- **Row Level Security:** Supabase RLS policies restrict users to accessing their own records.
 - **Resume Assistance:** Frontend-based tools for resume feedback and critique.
 - **Outreach Drafting:** Tools to help prepare professional outreach messages.
 - **Responsive Interface:** Dark mode and layouts that adapt to different screen sizes.
 
 ## Application Screenshots
 
-<!-- Add screenshots of your application dashboard and features here. -->
-<img width="1469" height="779" alt="Screenshot 2026-12-21 at 8 14 12 PM" src="https://github.com/user-attachments/assets/6f02cea5-0d11-4d1c-9ec3-7383c04c5883" />
+<!-- Keep your existing GitHub screenshot Markdown here. -->
+<img width="1452" height="777" alt="Screenshot 2026-12-22 at 9 03 02 AM" src="https://github.com/user-attachments/assets/512daffe-479b-48b6-b7eb-b261f12fd1e7" />
+
+
+## Dashboard and Analytics
+
+OfferFlow AI provides a dashboard that summarizes internship application activity using actual records stored in Supabase.
+
+### Application Progress
+
+The Application Progress chart dynamically displays application counts across five statuses:
+
+- Applied
+- Online Assessment (OA)
+- Interview
+- Rejected
+- Offer
+
+Each bar's height is proportional to the number of applications in that status. Counts and visualizations automatically update when applications are added, edited, or deleted.
+
+### Recruitment Metrics
+
+The dashboard also calculates and displays:
+
+- **Total Applications:** Number of tracked internship applications.
+- **Response Rate:** Percentage of applications currently in OA, Interview, or Offer status.
+- **Interviews:** Number of applications currently in the Interview stage.
+- **Offers:** Number of applications currently marked as Offer.
+
+All metrics use the user's current application records rather than hardcoded values.
+
+Historical response-rate trends are not displayed because the database does not currently track individual response-event dates.
 
 ## Architecture and Security
 
@@ -93,8 +126,8 @@ Both tables include:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/moatazbayoumi757/offerflow-ai.git
-   cd offerflow-ai
+   git clone https://github.com/moatazbayoumi757/OfferFlow-AI.git
+   cd OfferFlow-AI
    ```
 
 2. Navigate to the frontend directory:
@@ -129,18 +162,28 @@ Both tables include:
 
 5. Keep the included [`vercel.json`](./vercel.json) configuration so `/auth` and `/app` routes resolve correctly when refreshing the page.
 
+The application uses GitHub-connected deployment, allowing updates pushed to the production branch to trigger new Vercel deployments.
+
 ## Technical Highlights
 
 ### Full-Stack Development
+
 Developed an internship management application using React, TypeScript, Supabase, and PostgreSQL, integrating frontend functionality with database services.
 
 ### Authentication and Data Security
+
 Implemented Supabase authentication and PostgreSQL Row Level Security policies to protect user-specific application and resume records.
 
+### Dynamic Dashboard Analytics
+
+Built a data-driven dashboard that calculates application statistics and visualizes recruitment progress using dynamically updated status counts.
+
 ### Cloud Deployment
+
 Deployed the application using Vercel, managing environment variables and application routing for a production environment.
 
 ### Database Design
+
 Structured PostgreSQL tables for internship applications and resume metadata, supporting authenticated users and individual data ownership.
 
 ## Project Motivation
@@ -154,6 +197,7 @@ Building OfferFlow AI allowed me to solve a problem I personally experienced whi
 - Expand application analytics and reporting.
 - Improve resume feedback and outreach assistance features.
 - Add additional application organization and filtering options.
+- Introduce historical response tracking for more detailed recruitment analytics.
 - Continue improving the dashboard and overall user experience.
 
 ## Author
