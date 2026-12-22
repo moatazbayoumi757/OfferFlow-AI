@@ -316,8 +316,9 @@ button:active {
 }
 
 .bar-group {
-  display: grid;
-  align-content: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   gap: 0.5rem;
   height: 100%;
 }
@@ -339,16 +340,9 @@ button:active {
   transform: translateX(-50%);
 }
 
-.bar-label,
-.legend {
+.bar-label {
   color: var(--muted);
   font-size: 0.75rem;
-}
-
-.line-chart {
-  width: 100%;
-  height: 16rem;
-  margin-top: 1.25rem;
 }
 
 .chart-empty {
@@ -357,12 +351,6 @@ button:active {
   margin: 1.25rem 0 0;
   place-items: center;
   text-align: center;
-}
-
-.legend {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.75rem;
 }
 
 .table-wrap {
@@ -746,15 +734,6 @@ tbody tr:hover {
   line-height: 1.65;
 }
 
-.trend-labels {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-
 .error-text {
   color: #b91c1c;
 }
@@ -873,7 +852,7 @@ tbody tr:hover {
   }
 
   .analytics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .feedback-grid {

@@ -102,67 +102,10 @@ function estimateResumeScore(fileName: string, targetRole: string) {
   return Math.min(96, base + fileBonus + roleBonus);
 }
 
-function weekStartLabel(date: Date) {
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-}
-
-function startOfWeek(date: Date) {
-  const copy = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const day = copy.getUTCDay();
-  const diff = (day + 6) % 7;
-  copy.setUTCDate(copy.getUTCDate() - diff);
-  return copy;
-}
-
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "light";
   const value = window.localStorage.getItem("ai-copilot-theme");
   return value === "dark" ? "dark" : "light";
-}
-
-function buildTrendData(applications: ApplicationRecord[]) {
-  if (applications.length === 0) return [];
-
-  const applicationDates = applications
-    .map((application) => new Date(`${application.appliedOn}T00:00:00Z`))
-    .filter((date) => !Number.isNaN(date.getTime()));
-
-  if (applicationDates.length === 0) return [];
-
-  const latestApplicationDate = new Date(Math.max(...applicationDates.map((date) => date.getTime())));
-  const weeks = Array.from({ length: 4 }, (_, index) => {
-    const date = new Date(latestApplicationDate);
-    date.setUTCDate(date.getUTCDate() - index * 7);
-    return startOfWeek(date);
-  }).reverse();
-
-  return weeks.map((weekStart) => {
-    const weekEnd = new Date(weekStart);
-    weekEnd.setUTCDate(weekEnd.getUTCDate() + 7);
-
-    const weekApplications = applications.filter((application) => {
-      const appliedOn = new Date(`${application.appliedOn}T00:00:00Z`);
-      return !Number.isNaN(appliedOn.getTime()) && appliedOn >= weekStart && appliedOn < weekEnd;
-    });
-
-    const responses = weekApplications.filter((application) => respondToStatuses.includes(application.status)).length;
-
-    return {
-      week: weekStartLabel(weekStart),
-      applications: weekApplications.length,
-      responses,
-    };
-  });
-}
-
-function toPolyline(values: number[], maxValue: number) {
-  return values
-    .map((value, index) => {
-      const x = values.length === 1 ? 0 : (index / (values.length - 1)) * 100;
-      const y = 100 - (value / maxValue) * 100;
-      return `${x},${y}`;
-    })
-    .join(" ");
 }
 
 function describeError(error: unknown) {
@@ -595,7 +538,6 @@ function Workspace({
     status,
     count: applications.filter((application) => application.status === status).length,
   }));
-  const trendData = useMemo(() => buildTrendData(applications), [applications]);
   const maxProgress = Math.max(...progressData.map((item) => item.count), 1);
 
   function openNewApplicationModal() {
@@ -755,7 +697,6 @@ function Workspace({
                 onEditApplication={openEditApplicationModal}
                 progressData={progressData}
                 summary={summary}
-                trendData={trendData}
               />
             )}
             {view === "Resume Lab" && (
@@ -774,7 +715,6 @@ function Workspace({
                 applications={applications}
                 onAddApplication={openNewApplicationModal}
                 progressData={progressData}
-                trendData={trendData}
               />
             )}
           </>
@@ -913,7 +853,6 @@ function DashboardView({
   onEditApplication,
   progressData,
   summary,
-  trendData,
 }: {
   applications: ApplicationRecord[];
   onAddApplication: () => void;
@@ -921,7 +860,6 @@ function DashboardView({
   onEditApplication: (application: ApplicationRecord) => void;
   progressData: { status: ApplicationStatus; count: number }[];
   summary: { applications: number; responseRate: string; interviews: number; offers: number };
-  trendData: { week: string; applications: number; responses: number }[];
 }) {
   const maxProgress = Math.max(...progressData.map((item) => item.count), 1);
 
@@ -951,9 +889,8 @@ function DashboardView({
         ))}
       </div>
 
-      <div className="analytics-grid">
+      <div className="analytics-grid single-chart">
         <ProgressPanel maxProgress={maxProgress} progressData={progressData} />
-        <TrendPanel trendData={trendData} />
       </div>
 
       <ApplicationsTable
@@ -1354,12 +1291,10 @@ function AnalyticsView({
   applications,
   onAddApplication,
   progressData,
-  trendData,
 }: {
   applications: ApplicationRecord[];
   onAddApplication: () => void;
   progressData: { status: ApplicationStatus; count: number }[];
-  trendData: { week: string; applications: number; responses: number }[];
 }) {
   const maxProgress = Math.max(...progressData.map((item) => item.count), 1);
   const hasData = applications.length > 0;
@@ -1374,9 +1309,8 @@ function AnalyticsView({
           onAction={onAddApplication}
         />
       )}
-      <div className="analytics-grid">
+      <div className="analytics-grid single-chart">
         <ProgressPanel maxProgress={maxProgress} progressData={progressData} />
-        <TrendPanel trendData={trendData} />
       </div>
       <section className="panel insight-panel">
         <h3>Pipeline Insights</h3>
@@ -1423,59 +1357,6 @@ function ProgressPanel({
         </div>
       ) : (
         <p className="chart-empty muted">No applications yet. Add one to see progress analytics.</p>
-      )}
-    </section>
-  );
-}
-
-function TrendPanel({
-  trendData,
-}: {
-  trendData: { week: string; applications: number; responses: number }[];
-}) {
-  const applicationSeries = trendData.map((item) => item.applications);
-  const responseSeries = trendData.map((item) => item.responses);
-  const maxValue = Math.max(...applicationSeries, ...responseSeries, 1);
-
-  return (
-    <section className="panel chart-panel">
-      <h3>Response Rate Trend</h3>
-      {trendData.length > 0 ? (
-        <>
-          <svg
-            aria-label="Weekly applications and responses based on application dates"
-            className="line-chart"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            role="img"
-          >
-            <polyline
-              fill="none"
-              points={toPolyline(applicationSeries, maxValue)}
-              stroke="#17202A"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-            />
-            <polyline
-              fill="none"
-              points={toPolyline(responseSeries, maxValue)}
-              stroke="#0F766E"
-              strokeWidth="2"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-          <div className="legend">
-            <span>Applications</span>
-            <span>Responses</span>
-          </div>
-          <div className="trend-labels">
-            {trendData.map((item) => (
-              <span key={item.week}>{item.week}</span>
-            ))}
-          </div>
-        </>
-      ) : (
-        <p className="chart-empty muted">No trend data yet. Activity will appear once applications are tracked.</p>
       )}
     </section>
   );
